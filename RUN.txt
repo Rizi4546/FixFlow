@@ -1,0 +1,64 @@
+FixFlow AI — how to run the project
+
+Requirements
+- Node.js 18+ (developed on Node 22.23)
+- npm
+
+1. Install dependencies
+   npm install
+
+2. Start the dev server (API + Vite web app)
+   npm run dev
+   - Opens the API on port 5178 and Vite on port 5173.
+   - Vite proxies /api to the API.
+   - Open http://localhost:5173 in your browser.
+
+3. First sign-in (clean installation)
+   - The database starts with only the built-in Super Admin and the 10 default categories.
+   - Login page: no demo list; type user "admin" and password "admin".
+   - The Super Admin is a permanent built-in account. It cannot be deleted, disabled,
+     renamed or demoted, and is restored automatically if it goes missing.
+   - Set up a customer:
+       a) Buildings page (or terminal tool below) to add the first building and its rooms.
+       b) Settings -> Team to add administrators, managers, technicians and requesters.
+          Give each person an initial password (6+ characters) or leave it blank to use
+          the default password "fixflow".
+       c) Settings -> Spaces / Categories to fine-tune.
+       d) People change their own password from the lock button in the top bar.
+          Admins can rename, reset a password, or Remove a person in Settings -> Team
+          (a technician with open tickets must be reassigned first; the built-in
+          Super Admin cannot be removed, and admins cannot remove themselves).
+   - Terminal tool:
+       npm run admin -- add-building --name "Building B" --floors 7 --offices 6 --washrooms 2 --halls 1 --zone north
+       npm run admin -- list
+
+   Optional environment variables:
+     ORG_NAME, SUPERADMIN_USER, SUPERADMIN_PASSWORD, PORT,
+     FIXFLOW_SECRET (session signing key), FIXFLOW_DEMO=1 (enable password-less demo sign-in).
+   - Passwords are hashed with scrypt; sign-in is throttled after repeated failures.
+
+4. Production build
+   npm run build
+   npm start
+   - Serves the built client from Express at http://localhost:5178.
+
+5. Reset the ledger (stop the server first)
+   npm run clean
+   - Deletes server/data/db.sqlite, the session key and uploads, then creates a clean
+     installation: built-in Super Admin + default categories only, no users, spaces
+     or tickets.
+   - A missing database is created clean automatically on first server start.
+
+   npm run seed   (demo/presentation only)
+   - Loads the demo dataset: ~100+ tickets, Shop A and 20 demo users
+     (password "fixflow"; sign in with email + password, or start the server with
+     FIXFLOW_DEMO=1 to enable the password-less demo endpoint): Manager (manager@shop.example), Samiha Tabassum,
+     Arif Chowdhury, Shanto Barua, Farid Ahmed, Rahim Khan, Mizanur Rahman,
+     Tanvir Hasan, Nusrat Jahan, Rakib Hossain, Khadijatul K. Mridha, Sample User 6-10,
+     Admin One, Admin Two, Admin Three.
+
+Presentation
+- Open presentation/index.html in a browser, or use presentation/FixFlow-AI-Presentation.pdf.
+- Open presentation/ui-ux.html for the interface review (16 slides).
+- Open presentation/diagrams.html for use case, class and sequence diagrams.
+- Navigation: left/right arrows or Space to move, F for full screen, Ctrl/Cmd+P to print.

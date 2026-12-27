@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dev.log
+server.log
+server/data/db.json
+server/data/db.sqlite
+server/data/db.sqlite-wal
+server/data/db.sqlite-shm
+server/data/.secret
+server/uploads/
+.env
+.env.*
+.DS_Store
+*.local
